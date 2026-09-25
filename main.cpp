@@ -17,13 +17,7 @@ blockHeader *start = nullptr;
 blockHeader * myMalloc(size_t required){
   //Start from the beginning and loop forwards
   blockHeader *subject = start;
-
-  while(subject != nullptr){
-    // First scenario: FInding a suitable empty block of the right size
-    if(subject->empty && subject->size >= required){
-
-    } 
-  }
+  
 }
 
 
