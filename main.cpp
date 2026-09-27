@@ -15,9 +15,18 @@ blockHeader *start = nullptr;
 
 
 blockHeader * myMalloc(size_t required){
+  size_t requiredSize = (required + 7) & ~7;
   //Start from the beginning and loop forwards
   blockHeader *subject = start;
-  
+
+  while(subject){
+    if(subject->empty){
+      if(subject->size >= requiredSize){
+        
+      }
+    }
+    subject = subject->next;
+  }
 }
 
 
