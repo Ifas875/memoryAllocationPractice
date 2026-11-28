@@ -31,6 +31,27 @@ void* myMalloc(size_t required) {
   blockHeader* subject = start;
 
   while (subject != nullptr) {
+    if (subject->empty && subject->size >= aligned_size) {
+      size_t leftover = subject->size - aligned_size;
+
+      if (leftover >= sizeof(blockHeader) + MIN_PAYLOAD) {
+        uint8_t* raw_addr = reinterpret_cast<uint8_t*>(subject) + sizeof(blockHeader) + aligned_size;
+        blockHeader* new_block = reinterpret_cast<blockHeader*>(raw_addr);
+
+        new_block->empty = true;
+        new_block->size = leftover - sizeof(blockHeader);
+        new_block->next = subject->next;
+        new_block->previous = subject;
+
+        if (subject->next != nullptr) {
+            subject->next->previous = new_block;
+        }
+        subject->next = new_block;
+
+        subject->size = aligned_size;
+      }
+    }
+
     
   }
   //
