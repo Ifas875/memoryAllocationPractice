@@ -19,19 +19,21 @@ size_t align8(size_t n) {
 }
 
 
-blockHeader * myMalloc(size_t required){
-  size_t requiredSize = (required + 7) & ~7;
-  //Start from the beginning and loop forwards
-  blockHeader *subject = start;
-
-  while(subject){
-    if(subject->empty){
-      if(subject->size >= requiredSize){
-        
-      }
-    }
-    subject = subject->next;
+void* myMalloc(size_t required) {
+  // edge cases first
+  if (required == 0) {
+    return nullptr;
   }
+
+  //simple loop to find a big enough block
+  size_t aligned_size = align8(required);
+  size_t MIN_PAYLOAD = 8;
+  blockHeader* subject = start;
+
+  while (subject != nullptr) {
+    
+  }
+  //
 }
 
 
