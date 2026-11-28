@@ -14,6 +14,11 @@ alignas(blockHeader)  u_int8_t heap[500];
 blockHeader *start = nullptr;
 
 
+size_t align8(size_t n) {
+  return (n + 7) & ~static_cast<size_t>(7);
+}
+
+
 blockHeader * myMalloc(size_t required){
   size_t requiredSize = (required + 7) & ~7;
   //Start from the beginning and loop forwards
