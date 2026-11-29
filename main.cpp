@@ -47,12 +47,13 @@ void* myMalloc(size_t required) {
             subject->next->previous = new_block;
         }
         subject->next = new_block;
-
         subject->size = aligned_size;
       }
-    }
 
-    
+      subject->empty = false;
+      return reinterpret_cast<void*>(subject + 1);
+    }
+    subject = subject->next;
   }
   //
 }
