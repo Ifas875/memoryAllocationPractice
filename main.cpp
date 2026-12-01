@@ -89,14 +89,6 @@ void myFree(void* ptr) {
 }
 
 
-void myFree(blockHeader *target){
-  blockHeader *subject = start;
-  while(subject != nullptr){
-    break;
-  }
-} 
-
-
 int main(){
   start = reinterpret_cast<blockHeader *>(heap);
   start->empty = true;
@@ -106,5 +98,12 @@ int main(){
 
   std::cout << sizeof(*start) << " " << alignof(*start) << std::endl;
   
+  int* a = static_cast<int*>(myMalloc(10));       // Rounds up to 16 bytes
+  double* b = static_cast<double*>(myMalloc(24)); // Already 24 bytes
+  char* c = static_cast<char*>(myMalloc(5));
+
+  myFree(b);
+  myFree(a);
+
   return 0;
 } 
