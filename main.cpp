@@ -66,6 +66,26 @@ void myFree(void* ptr) {
 
   blockHeader* target = reinterpret_cast<blockHeader*>(ptr) - 1;
   target->empty = true;
+
+  if (target->next != nullptr && target->next->empty) {
+    blockHeader* next_block = target->next;
+    target->size += sizeof(blockHeader) + next_block->size;
+    target->next = next_block->next;
+
+    if (next_block->next != nullptr) {
+        next_block->next->previous = target;
+    }
+  }
+
+  if (target->previous != nullptr && target->previous->empty) {
+    blockHeader* prev_block = target->previous;
+    prev_block->size += sizeof(blockHeader) + target->size;
+    prev_block->next = target->next;
+
+    if (target->next != nullptr) {
+        target->next->previous = prev_block;
+    }
+  }
 }
 
 
