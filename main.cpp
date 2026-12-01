@@ -56,6 +56,16 @@ void* myMalloc(size_t required) {
     subject = subject->next;
   }
   //
+  return nullptr;
+}
+
+void myFree(void* ptr) {
+  if (ptr == nullptr) {
+      return;
+  }
+
+  blockHeader* target = reinterpret_cast<blockHeader*>(ptr) - 1;
+  target->empty = true;
 }
 
 
