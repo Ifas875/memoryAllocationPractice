@@ -89,6 +89,21 @@ void myFree(void* ptr) {
 }
 
 
+void printHeapState() {
+  blockHeader* curr = start;
+  int index = 0;
+  std::cout << "--- Heap State ---\n";
+  while (curr != nullptr) {
+      std::cout << "Block " << index++
+                << " | Addr: " << curr
+                << " | Size: " << curr->size
+                << " | Free: " << (curr->empty ? "Yes" : "No") << "\n";
+      curr = curr->next;
+  }
+  std::cout << "------------------\n\n";
+}
+
+
 int main(){
   start = reinterpret_cast<blockHeader *>(heap);
   start->empty = true;
