@@ -116,9 +116,15 @@ int main(){
   int* a = static_cast<int*>(myMalloc(10));       // Rounds up to 16 bytes
   double* b = static_cast<double*>(myMalloc(24)); // Already 24 bytes
   char* c = static_cast<char*>(myMalloc(5));
+  printHeapState();
 
-  myFree(b);
-  myFree(a);
+  // Test freeing & coalescing
+  myFree(b); // Frees middle block
+  myFree(a); // Frees first block -> merges with middle block
+  printHeapState();
+
+  myFree(c); // Frees last block -> merges everything back into one 468-byte block
+  printHeapState();
 
   return 0;
 } 
