@@ -124,7 +124,7 @@ int main(){
   printHeapState();
 
   myFree(c); // Frees last block -> merges everything back into one 468-byte block
-  printHeapState();
+  printHeapState(); 
 
   return 0;
 }    
